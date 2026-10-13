@@ -1,0 +1,75 @@
+# =============================================================================
+# ML-SAPIE template: DEMO (runs out of the box)
+# 200 single-point DFT calculations of cysteine pairs on Au(111), taken from the
+# ML-SAPIE benchmark, shipped in tutorials/demo_data/dft/. Use it to try the
+# process -> train -> generate -> outputs stages without running any DFT.
+# Run from the repository root. See tutorials/TUTORIALS.md, Lesson 5.
+# =============================================================================
+
+run_settings:
+  n_processes: 6          # parallel workers for the 'process' stage
+  random_seed: 42
+  enable_ml: true
+  enable_interactive_3d_viz: false
+
+io:
+  base_directory: tutorials/demo_data/dft/
+  output_directory: outputs_demo/
+
+physics:
+  surface_atom_types: [Au]
+  ad_atoms: None
+  energetic_references:
+    surface_gas_phase_energy: -227.00484   # relaxed clean p(4x4) Au(111) slab (eV)
+  reference_gas_phase_energies:
+    C3H7NO2S: -79.075124         # neutral cysteine (COOH, SH, NH2), gas phase (eV)
+    C3H6NO2S: -75.693615         # cysteine thiolate (eV)
+  energy_validation:
+    max_total_energy: 0.0
+    max_adsorption_energy: 2.0
+    min_adsorption_energy: -15.0
+  reactive_states:
+    enabled: false               # no enumeration: the demo structures already exist
+    reservoir_chemical_potentials:
+      H: -3.3831509              # 1/2 E(H2) (eV)
+      e-: 0.0
+    state_stoichiometries:       # hydrogen exchanged with the reservoir, per fragment
+      C3H7NO2S: {H: 0.0}
+      C3H6NO2S: {H: 1.0}
+      C3H8NO2S: {H: -1.0}
+    default_state_stoichiometry: {}
+
+analysis:
+  fragmentation:
+    tolerance_bond_cutoff: 0.3
+    replication: 6
+  pair_distribution_function:
+    r_max: 30.0
+    bin_size: 0.1
+  soap:
+    r_cut: 6.0
+    n_max: 8
+    l_max: 6
+
+ml:
+  models: [rf, cb, xgb]          # the three tree ensembles of the paper
+  test_size: 0.2
+  cv_folds: 5
+  uncertainty_target_coverage: 0.90
+  enable_ood_uncertainty: true
+  ood_pca_components: 40
+  ood_k_neighbors: 5
+  rf_n_estimators: 400
+  xgb_n_estimators: 500
+  cb_n_estimators: 400
+  stability_threshold: -0.5
+  feature_reduction:
+    enable: false
+    method: selectkbest
+    n_components: 1000
+  similarity:
+    metric: cosine
+    pool_percentage: 15.0
+    selection_percentage_from_pool: 5.0
+  max_systems_for_plot: 500
+  generate_structures: false     # set up generation with generation.yaml

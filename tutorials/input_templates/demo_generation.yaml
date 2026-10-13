@@ -1,0 +1,126 @@
+# =============================================================================
+# ML-SAPIE template: DEMO GENERATION (runs out of the box)
+# Proposes new cysteine-pair configurations on Au(111) with models trained on the
+# bundled demo data. Run 'process' and 'train' with demo_cysteine.yaml first:
+# both templates write to outputs_demo/, where 'generate' finds the models.
+# See tutorials/TUTORIALS.md, Lesson 7.
+# =============================================================================
+
+run_settings:
+  n_processes: 6
+  random_seed: 42
+  enable_ml: true
+  enable_interactive_3d_viz: false
+
+io:
+  base_directory: tutorials/demo_data/dft/
+  output_directory: outputs_demo/
+
+physics:
+  surface_atom_types: [Au]
+  ad_atoms: None
+  energetic_references:
+    surface_gas_phase_energy: -227.00484   # relaxed clean p(4x4) Au(111) slab (eV)
+  reference_gas_phase_energies:
+    C3H7NO2S: -79.075124         # neutral cysteine (COOH, SH, NH2), gas phase (eV)
+    C3H6NO2S: -75.693615         # cysteine thiolate (eV)
+  energy_validation:
+    max_total_energy: 0.0
+    max_adsorption_energy: 2.0
+    min_adsorption_energy: -15.0
+  reactive_states:
+    enabled: false               # no enumeration: the demo structures already exist
+    reservoir_chemical_potentials:
+      H: -3.3831509              # 1/2 E(H2) (eV)
+      e-: 0.0
+    state_stoichiometries:       # hydrogen exchanged with the reservoir, per fragment
+      C3H7NO2S: {H: 0.0}
+      C3H6NO2S: {H: 1.0}
+      C3H8NO2S: {H: -1.0}
+    default_state_stoichiometry: {}
+
+analysis:
+  fragmentation:
+    tolerance_bond_cutoff: 0.3
+    replication: 6
+  pair_distribution_function:
+    r_max: 30.0
+    bin_size: 0.1
+  soap:
+    r_cut: 6.0
+    n_max: 8
+    l_max: 6
+
+ml:
+  models: [rf, cb, xgb, ngb]
+  test_size: 0.2
+  cv_folds: 5
+  uncertainty_target_coverage: 0.90
+  enable_ood_uncertainty: true
+  ood_pca_components: 40
+  ood_k_neighbors: 5
+  rf_n_estimators: 400
+  xgb_n_estimators: 500
+  cb_n_estimators: 400
+  stability_threshold: -0.5
+  feature_reduction:
+    enable: false
+    method: selectkbest
+    n_components: 1000
+  similarity:
+    metric: cosine
+    pool_percentage: 15.0
+    selection_percentage_from_pool: 5.0
+  max_systems_for_plot: 500
+
+  # ---- structure generation ----
+  generate_structures: true
+  n_candidates: 50
+  n_best_candidates: 20
+
+  bayesian_optimization:
+    enable: true
+    n_calls: 50
+    n_initial_points: 5
+    dimensions:
+      x_min: 0.0
+      x_max: 1.0
+      y_min: 0.0
+      y_max: 1.0
+      z_min: 1.5
+      z_max: 2.8
+      angle_min: 0.0
+      angle_max: 360.0
+
+  discovery:
+    enable: true
+    n_iterations: 5        # 1 exploitation + 4 discovery
+    novelty_weight: 0.7    # higher = more exploration of uncertain regions
+
+  adsorbates:
+    - anchor_molecule: [C3H7NO2S]
+      placement_policy: adsorbed
+      anchor_element: [S]
+
+
+structure:
+  n_molecules_min: 2
+  n_molecules_max: 2
+  min_mol_distance: 2.0
+  overlap_threshold: 0.8
+
+  # geometry optimization
+  apply_height_optimization: false
+  apply_geometry_relaxation: true
+  geometry_relax_fmax: 0.1
+  geometry_relax_max_steps: 50
+
+  # pre-relaxation backend (mace recommended: correct adsorbate-surface bonds)
+  relax_calculator: mace        # 'mace' | 'uff' | 'none'
+  mace_model: small             # 'small' | 'medium' | 'large' | /path/to/model
+  mace_device: cpu              # 'cpu' | 'cuda'
+  mace_dispersion: true         # needs torch-dftd
+
+  # z-bounds: clamp (flexible) is recommended over freeze
+  clamp_anchor_z: true
+  freeze_anchor_z: false

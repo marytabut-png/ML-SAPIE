@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use ML-SAPIE in your research, please cite it as below."
+title: "ML-SAPIE: An Interpretable Machine Learning Workflow for the Configurational Screening of Molecular Adsorption on Surfaces"
+type: software
+authors:
+  - family-names: "Tabut"
+    given-names: "Mary"
+    affiliation: "Sorbonne Université, CNRS"
+  - family-names: "Calatayud"
+    given-names: "Monica"
+    affiliation: "Sorbonne Université, CNRS"
+  - family-names: "Salzemann"
+    given-names: "Caroline"
+    affiliation: "Sorbonne Université, CNRS"
+version: "1.0.0"
+date-released: "2026-06-09"
+license: LicenseRef-PolyForm-Strict-1.0.0
+# repository-code: "https://github.com/marytabut-png/ML-SAPIE"
+keywords:
+  - machine learning
+  - DFT
+  - surface science
+  - adsorption
+  - Bayesian optimization
+  - materials discovery

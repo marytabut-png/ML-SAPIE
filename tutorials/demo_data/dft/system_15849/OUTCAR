@@ -1,0 +1,10 @@
+ Minimal OUTCAR for the ML-SAPIE tutorial: only the lines read by ML-SAPIE are kept.
+ Single-point PBE-D3 calculation, cysteine pair on Au(111), from the ML-SAPIE benchmark.
+
+ dipolmoment         0.000000     0.000000    -1.338923 electrons x Angstroem
+
+  FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
+  ---------------------------------------------------
+  free  energy   TOTEN  =      -383.06262590 eV
+
+  energy  without entropy=      -383.06262590  energy(sigma->0) =      -383.06262590

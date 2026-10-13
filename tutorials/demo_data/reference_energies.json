@@ -1,0 +1,802 @@
+{
+ "system_9449": {
+  "total_energy": -386.05883645,
+  "adsorption_energy_per_cell": -0.9037484499999948
+ },
+ "system_20417": {
+  "total_energy": -381.02153436,
+  "adsorption_energy_per_cell": 0.7520446400000083
+ },
+ "system_13293": {
+  "total_energy": -382.42005662,
+  "adsorption_energy_per_cell": -0.6464776200000415
+ },
+ "system_24342": {
+  "total_energy": -378.39167445,
+  "adsorption_energy_per_cell": 0.00039555000000746077
+ },
+ "system_14865": {
+  "total_energy": -382.34493202,
+  "adsorption_energy_per_cell": -0.5713530200000037
+ },
+ "system_11625": {
+  "total_energy": -382.18497387,
+  "adsorption_energy_per_cell": -0.4113948700000378
+ },
+ "system_20699": {
+  "total_energy": -383.54121175,
+  "adsorption_energy_per_cell": -1.7676327500000184
+ },
+ "system_13965": {
+  "total_energy": -382.10577018,
+  "adsorption_energy_per_cell": -0.33219117999999526
+ },
+ "system_6756": {
+  "total_energy": -385.42808033,
+  "adsorption_energy_per_cell": -0.2729923299999939
+ },
+ "system_16834": {
+  "total_energy": -381.82248566,
+  "adsorption_energy_per_cell": -0.0489066600000001
+ },
+ "system_8764": {
+  "total_energy": -384.19549378,
+  "adsorption_energy_per_cell": 0.9595942200000138
+ },
+ "system_4869": {
+  "total_energy": -386.58710305,
+  "adsorption_energy_per_cell": -1.4320150499999897
+ },
+ "system_25659": {
+  "total_energy": -378.86978453,
+  "adsorption_energy_per_cell": -0.4777145300000143
+ },
+ "system_14765": {
+  "total_energy": -382.05596144,
+  "adsorption_energy_per_cell": -0.28238243999999213
+ },
+ "system_26855": {
+  "total_energy": -378.19824596,
+  "adsorption_energy_per_cell": 0.19382403999998132
+ },
+ "system_27362": {
+  "total_energy": -378.92093474,
+  "adsorption_energy_per_cell": -0.5288647400000173
+ },
+ "system_17307": {
+  "total_energy": -380.20439893,
+  "adsorption_energy_per_cell": 1.569180069999959
+ },
+ "system_16879": {
+  "total_energy": -381.41278379,
+  "adsorption_energy_per_cell": 0.36079520999999204
+ },
+ "system_11978": {
+  "total_energy": -382.23253788,
+  "adsorption_energy_per_cell": -0.4589588800000115
+ },
+ "system_13717": {
+  "total_energy": -381.83732064,
+  "adsorption_energy_per_cell": -0.06374163999998927
+ },
+ "system_18931": {
+  "total_energy": -381.09259198,
+  "adsorption_energy_per_cell": 0.680987019999975
+ },
+ "system_9491": {
+  "total_energy": -383.0657515,
+  "adsorption_energy_per_cell": -1.2921724999999924
+ },
+ "system_9700": {
+  "total_energy": -381.57966401,
+  "adsorption_energy_per_cell": 0.19391498999999612
+ },
+ "system_11449": {
+  "total_energy": -380.46100752,
+  "adsorption_energy_per_cell": 1.3125714799999741
+ },
+ "system_9542": {
+  "total_energy": -385.00664611,
+  "adsorption_energy_per_cell": 0.14844188999998664
+ },
+ "system_1830": {
+  "total_energy": -383.02572402,
+  "adsorption_energy_per_cell": -1.2521450200000004
+ },
+ "system_25148": {
+  "total_energy": -377.73139193,
+  "adsorption_energy_per_cell": 0.6606780700000172
+ },
+ "system_26571": {
+  "total_energy": -378.4361478,
+  "adsorption_energy_per_cell": -0.044077800000025036
+ },
+ "system_21919": {
+  "total_energy": -377.3457744,
+  "adsorption_energy_per_cell": 1.0462956000000077
+ },
+ "system_5911": {
+  "total_energy": -386.26714541,
+  "adsorption_energy_per_cell": -1.1120574100000056
+ },
+ "system_2245": {
+  "total_energy": -385.94169475,
+  "adsorption_energy_per_cell": -0.7866067500000042
+ },
+ "system_15849": {
+  "total_energy": -383.0626259,
+  "adsorption_energy_per_cell": -1.2890469000000166
+ },
+ "system_4475": {
+  "total_energy": -386.45743011,
+  "adsorption_energy_per_cell": -1.302342110000012
+ },
+ "system_6510": {
+  "total_energy": -381.40599537,
+  "adsorption_energy_per_cell": 0.367583629999956
+ },
+ "system_10835": {
+  "total_energy": -385.2946515,
+  "adsorption_energy_per_cell": -0.13956349999997997
+ },
+ "system_26868": {
+  "total_energy": -378.89691075,
+  "adsorption_energy_per_cell": -0.504840750000028
+ },
+ "system_27030": {
+  "total_energy": -378.85850598,
+  "adsorption_energy_per_cell": -0.4664359800000284
+ },
+ "system_1015": {
+  "total_energy": -382.47290469,
+  "adsorption_energy_per_cell": -0.6993256900000233
+ },
+ "system_21230": {
+  "total_energy": -378.15817638,
+  "adsorption_energy_per_cell": 0.23389362000000347
+ },
+ "system_7601": {
+  "total_energy": -381.96022617,
+  "adsorption_energy_per_cell": -0.18664717000001474
+ },
+ "system_13659": {
+  "total_energy": -385.42920286,
+  "adsorption_energy_per_cell": -0.274114859999969
+ },
+ "system_6080": {
+  "total_energy": -380.95247069,
+  "adsorption_energy_per_cell": 0.8211083099999996
+ },
+ "system_27369": {
+  "total_energy": -378.55734587,
+  "adsorption_energy_per_cell": -0.1652758700000163
+ },
+ "system_19810": {
+  "total_energy": -382.74247613,
+  "adsorption_energy_per_cell": -0.9688971300000162
+ },
+ "system_16895": {
+  "total_energy": -382.60714679,
+  "adsorption_energy_per_cell": -0.8335677900000178
+ },
+ "system_13844": {
+  "total_energy": -380.77558288,
+  "adsorption_energy_per_cell": 0.9979961199999821
+ },
+ "system_1091": {
+  "total_energy": -385.94776912,
+  "adsorption_energy_per_cell": -0.792681119999969
+ },
+ "system_21290": {
+  "total_energy": -379.28601384,
+  "adsorption_energy_per_cell": -0.8939438400000199
+ },
+ "system_11354": {
+  "total_energy": -380.44792122,
+  "adsorption_energy_per_cell": 1.3256577799999718
+ },
+ "system_19167": {
+  "total_energy": -381.73362458,
+  "adsorption_energy_per_cell": 0.03995441999995819
+ },
+ "system_17919": {
+  "total_energy": -382.1344809,
+  "adsorption_energy_per_cell": -0.3609019000000444
+ },
+ "system_20407": {
+  "total_energy": -381.24082613,
+  "adsorption_energy_per_cell": 0.5327528699999675
+ },
+ "system_16751": {
+  "total_energy": -380.97057156,
+  "adsorption_energy_per_cell": 0.8030074399999876
+ },
+ "system_15682": {
+  "total_energy": -382.80669013,
+  "adsorption_energy_per_cell": -1.0331111300000089
+ },
+ "system_26574": {
+  "total_energy": -376.65590017,
+  "adsorption_energy_per_cell": 1.7361698299999944
+ },
+ "system_15587": {
+  "total_energy": -379.93388673,
+  "adsorption_energy_per_cell": 1.8396922700000005
+ },
+ "system_22691": {
+  "total_energy": -378.13872335,
+  "adsorption_energy_per_cell": 0.25334664999996903
+ },
+ "system_10864": {
+  "total_energy": -382.74638457,
+  "adsorption_energy_per_cell": -0.9728055699999913
+ },
+ "system_7068": {
+  "total_energy": -385.85989103,
+  "adsorption_energy_per_cell": -0.7048030299999652
+ },
+ "system_1824": {
+  "total_energy": -379.81903684,
+  "adsorption_energy_per_cell": 1.95454215999996
+ },
+ "system_24112": {
+  "total_energy": -378.04797268,
+  "adsorption_energy_per_cell": 0.34409732000000304
+ },
+ "system_4879": {
+  "total_energy": -382.73580949,
+  "adsorption_energy_per_cell": -0.9622304900000245
+ },
+ "system_22073": {
+  "total_energy": -378.93248466,
+  "adsorption_energy_per_cell": -0.5404146600000104
+ },
+ "system_13480": {
+  "total_energy": -385.71417707,
+  "adsorption_energy_per_cell": -0.5590890699999989
+ },
+ "system_11773": {
+  "total_energy": -381.88122664,
+  "adsorption_energy_per_cell": -0.10764764000003879
+ },
+ "system_19932": {
+  "total_energy": -382.79766727,
+  "adsorption_energy_per_cell": -1.024088269999993
+ },
+ "system_4698": {
+  "total_energy": -384.96099772,
+  "adsorption_energy_per_cell": 0.1940902799999833
+ },
+ "system_14701": {
+  "total_energy": -382.40189157,
+  "adsorption_energy_per_cell": -0.6283125699999914
+ },
+ "system_9823": {
+  "total_energy": -381.95659892,
+  "adsorption_energy_per_cell": -0.18301991999999245
+ },
+ "system_24449": {
+  "total_energy": -378.49749883,
+  "adsorption_energy_per_cell": -0.10542882999999392
+ },
+ "system_4883": {
+  "total_energy": -382.16352595,
+  "adsorption_energy_per_cell": -0.38994695000002366
+ },
+ "system_8599": {
+  "total_energy": -382.32484556,
+  "adsorption_energy_per_cell": -0.5512665600000446
+ },
+ "system_20243": {
+  "total_energy": -382.33318821,
+  "adsorption_energy_per_cell": -0.5596092100000192
+ },
+ "system_866": {
+  "total_energy": -384.83436198,
+  "adsorption_energy_per_cell": 0.3207260200000235
+ },
+ "system_18522": {
+  "total_energy": -382.86540985,
+  "adsorption_energy_per_cell": -1.091830850000008
+ },
+ "system_27013": {
+  "total_energy": -379.03115425,
+  "adsorption_energy_per_cell": -0.6390842499999962
+ },
+ "system_17330": {
+  "total_energy": -380.50074207,
+  "adsorption_energy_per_cell": 1.2728369299999827
+ },
+ "system_10712": {
+  "total_energy": -381.81517357,
+  "adsorption_energy_per_cell": -0.04159457000002931
+ },
+ "system_25594": {
+  "total_energy": -378.59864525,
+  "adsorption_energy_per_cell": -0.20657525000001442
+ },
+ "system_12431": {
+  "total_energy": -384.77698507,
+  "adsorption_energy_per_cell": 0.37810292999998296
+ },
+ "system_8489": {
+  "total_energy": -382.59375592,
+  "adsorption_energy_per_cell": -0.8201769199999944
+ },
+ "system_20502": {
+  "total_energy": -382.86284326,
+  "adsorption_energy_per_cell": -1.089264259999993
+ },
+ "system_20695": {
+  "total_energy": -382.95994879,
+  "adsorption_energy_per_cell": -1.1863697900000147
+ },
+ "system_23861": {
+  "total_energy": -378.69302269,
+  "adsorption_energy_per_cell": -0.300952690000031
+ },
+ "system_10848": {
+  "total_energy": -381.94770164,
+  "adsorption_energy_per_cell": -0.17412264000000732
+ },
+ "system_988": {
+  "total_energy": -385.19632761,
+  "adsorption_energy_per_cell": -0.04123961000001941
+ },
+ "system_13473": {
+  "total_energy": -383.24271059,
+  "adsorption_energy_per_cell": -1.4691315900000177
+ },
+ "system_13479": {
+  "total_energy": -386.23609354,
+  "adsorption_energy_per_cell": -1.0810055400000067
+ },
+ "system_13216": {
+  "total_energy": -385.98532332,
+  "adsorption_energy_per_cell": -0.8302353200000141
+ },
+ "system_4454": {
+  "total_energy": -384.8483802,
+  "adsorption_energy_per_cell": 0.3067077999999981
+ },
+ "system_24287": {
+  "total_energy": -378.46165766,
+  "adsorption_energy_per_cell": -0.0695876600000247
+ },
+ "system_15539": {
+  "total_energy": -383.95720589,
+  "adsorption_energy_per_cell": 1.1978821099999948
+ },
+ "system_17598": {
+  "total_energy": -380.8007175,
+  "adsorption_energy_per_cell": 0.972861499999965
+ },
+ "system_15947": {
+  "total_energy": -379.78963611,
+  "adsorption_energy_per_cell": 1.9839428899999803
+ },
+ "system_18521": {
+  "total_energy": -382.24154874,
+  "adsorption_energy_per_cell": -0.4679697400000009
+ },
+ "system_14833": {
+  "total_energy": -383.05824423,
+  "adsorption_energy_per_cell": -1.28466523000003
+ },
+ "system_20670": {
+  "total_energy": -383.03700936,
+  "adsorption_energy_per_cell": -1.2634303600000294
+ },
+ "system_21999": {
+  "total_energy": -377.74175981,
+  "adsorption_energy_per_cell": 0.6503101899999706
+ },
+ "system_13695": {
+  "total_energy": -380.88807481,
+  "adsorption_energy_per_cell": 0.885504190000006
+ },
+ "system_24665": {
+  "total_energy": -377.66237229,
+  "adsorption_energy_per_cell": 0.7296977099999822
+ },
+ "system_4748": {
+  "total_energy": -381.94266848,
+  "adsorption_energy_per_cell": -0.1690894800000251
+ },
+ "system_8595": {
+  "total_energy": -381.80777337,
+  "adsorption_energy_per_cell": -0.0341943700000229
+ },
+ "system_13304": {
+  "total_energy": -386.23408389,
+  "adsorption_energy_per_cell": -1.0789958900000158
+ },
+ "system_4812": {
+  "total_energy": -386.26520425,
+  "adsorption_energy_per_cell": -1.1101162500000044
+ },
+ "system_9842": {
+  "total_energy": -385.83843112,
+  "adsorption_energy_per_cell": -0.6833431199999893
+ },
+ "system_1858": {
+  "total_energy": -380.38229396,
+  "adsorption_energy_per_cell": 1.391285039999957
+ },
+ "system_7071": {
+  "total_energy": -385.42811477,
+  "adsorption_energy_per_cell": -0.2730267699999729
+ },
+ "system_4008": {
+  "total_energy": -385.5591245,
+  "adsorption_energy_per_cell": -0.4040364999999895
+ },
+ "system_15575": {
+  "total_energy": -382.5888319,
+  "adsorption_energy_per_cell": -0.8152529000000186
+ },
+ "system_14254": {
+  "total_energy": -385.90790611,
+  "adsorption_energy_per_cell": -0.7528181099999927
+ },
+ "system_4243": {
+  "total_energy": -383.83724914,
+  "adsorption_energy_per_cell": 1.3178388600000233
+ },
+ "system_20601": {
+  "total_energy": -382.60330255,
+  "adsorption_energy_per_cell": -0.8297235500000397
+ },
+ "system_11746": {
+  "total_energy": -382.43742937,
+  "adsorption_energy_per_cell": -0.6638503700000342
+ },
+ "system_6065": {
+  "total_energy": -381.97756287,
+  "adsorption_energy_per_cell": -0.20398387000000184
+ },
+ "system_9092": {
+  "total_energy": -381.75520512,
+  "adsorption_energy_per_cell": 0.01837387999995599
+ },
+ "system_23392": {
+  "total_energy": -378.5446972,
+  "adsorption_energy_per_cell": -0.15262719999998353
+ },
+ "system_2026": {
+  "total_energy": -385.17771798,
+  "adsorption_energy_per_cell": -0.022629980000004934
+ },
+ "system_26908": {
+  "total_energy": -379.03110128,
+  "adsorption_energy_per_cell": -0.6390312799999833
+ },
+ "system_12750": {
+  "total_energy": -381.96039043,
+  "adsorption_energy_per_cell": -0.1868114300000343
+ },
+ "system_9042": {
+  "total_energy": -385.27839406,
+  "adsorption_energy_per_cell": -0.12330605999997601
+ },
+ "system_23159": {
+  "total_energy": -378.40557354,
+  "adsorption_energy_per_cell": -0.013503539999987879
+ },
+ "system_7638": {
+  "total_energy": -385.43728676,
+  "adsorption_energy_per_cell": -0.28219876
+ },
+ "system_11944": {
+  "total_energy": -381.77447359,
+  "adsorption_energy_per_cell": -0.0008945900000298934
+ },
+ "system_11765": {
+  "total_energy": -382.08660521,
+  "adsorption_energy_per_cell": -0.3130262100000323
+ },
+ "system_26036": {
+  "total_energy": -378.56920757,
+  "adsorption_energy_per_cell": -0.1771375700000135
+ },
+ "system_11151": {
+  "total_energy": -381.29027682,
+  "adsorption_energy_per_cell": 0.4833021800000097
+ },
+ "system_4242": {
+  "total_energy": -385.82157083,
+  "adsorption_energy_per_cell": -0.6664828299999783
+ },
+ "system_20060": {
+  "total_energy": -382.35866342,
+  "adsorption_energy_per_cell": -0.5850844200000438
+ },
+ "system_12842": {
+  "total_energy": -382.729564,
+  "adsorption_energy_per_cell": -0.9559849999999983
+ },
+ "system_13831": {
+  "total_energy": -381.79151221,
+  "adsorption_energy_per_cell": -0.01793321000002379
+ },
+ "system_15739": {
+  "total_energy": -382.60759565,
+  "adsorption_energy_per_cell": -0.8340166500000237
+ },
+ "system_15252": {
+  "total_energy": -382.05981321,
+  "adsorption_energy_per_cell": -0.2862342100000319
+ },
+ "system_4231": {
+  "total_energy": -384.77097048,
+  "adsorption_energy_per_cell": 0.38411751999998955
+ },
+ "system_25719": {
+  "total_energy": -379.57303576,
+  "adsorption_energy_per_cell": -1.1809657599999923
+ },
+ "system_1724": {
+  "total_energy": -382.29563678,
+  "adsorption_energy_per_cell": -0.5220577800000115
+ },
+ "system_17004": {
+  "total_energy": -381.0030432,
+  "adsorption_energy_per_cell": 0.7705358000000047
+ },
+ "system_4138": {
+  "total_energy": -386.3745841,
+  "adsorption_energy_per_cell": -1.2194960999999864
+ },
+ "system_4926": {
+  "total_energy": -385.5800676,
+  "adsorption_energy_per_cell": -0.42497960000000035
+ },
+ "system_20342": {
+  "total_energy": -383.82306122,
+  "adsorption_energy_per_cell": -2.049482220000016
+ },
+ "system_6053": {
+  "total_energy": -381.96035169,
+  "adsorption_energy_per_cell": -0.18677268999999797
+ },
+ "system_2590": {
+  "total_energy": -382.42004724,
+  "adsorption_energy_per_cell": -0.6464682399999901
+ },
+ "system_15061": {
+  "total_energy": -385.96202123,
+  "adsorption_energy_per_cell": -0.8069332299999985
+ },
+ "system_15449": {
+  "total_energy": -381.45128488,
+  "adsorption_energy_per_cell": 0.3222941199999809
+ },
+ "system_12783": {
+  "total_energy": -386.17679149,
+  "adsorption_energy_per_cell": -1.0217034900000215
+ },
+ "system_4893": {
+  "total_energy": -382.52624507,
+  "adsorption_energy_per_cell": -0.752666070000032
+ },
+ "system_24971": {
+  "total_energy": -378.51419707,
+  "adsorption_energy_per_cell": -0.1221270700000332
+ },
+ "system_4093": {
+  "total_energy": -382.72109734,
+  "adsorption_energy_per_cell": -0.9475183399999878
+ },
+ "system_13753": {
+  "total_energy": -382.78544058,
+  "adsorption_energy_per_cell": -1.0118615800000157
+ },
+ "system_25609": {
+  "total_energy": -378.32133147,
+  "adsorption_energy_per_cell": 0.07073852999997143
+ },
+ "system_7465": {
+  "total_energy": -386.06238787,
+  "adsorption_energy_per_cell": -0.9072998700000028
+ },
+ "system_27411": {
+  "total_energy": -379.20208325,
+  "adsorption_energy_per_cell": -0.8100132499999972
+ },
+ "system_21449": {
+  "total_energy": -377.56330468,
+  "adsorption_energy_per_cell": 0.8287653200000022
+ },
+ "system_11419": {
+  "total_energy": -381.27899422,
+  "adsorption_energy_per_cell": 0.4945847799999683
+ },
+ "system_10932": {
+  "total_energy": -386.37257979,
+  "adsorption_energy_per_cell": -1.2174917899999684
+ },
+ "system_16736": {
+  "total_energy": -381.13858444,
+  "adsorption_energy_per_cell": 0.6349945599999955
+ },
+ "system_17443": {
+  "total_energy": -381.09775239,
+  "adsorption_energy_per_cell": 0.6758266100000014
+ },
+ "system_24260": {
+  "total_energy": -377.5846258,
+  "adsorption_energy_per_cell": 0.8074441999999635
+ },
+ "system_954": {
+  "total_energy": -385.79629476,
+  "adsorption_energy_per_cell": -0.6412067600000171
+ },
+ "system_19505": {
+  "total_energy": -383.28053543,
+  "adsorption_energy_per_cell": -1.5069564300000025
+ },
+ "system_7472": {
+  "total_energy": -383.93046874,
+  "adsorption_energy_per_cell": 1.2246192600000256
+ },
+ "system_15166": {
+  "total_energy": -381.0500035,
+  "adsorption_energy_per_cell": 0.7235754999999813
+ },
+ "system_26979": {
+  "total_energy": -378.13592328,
+  "adsorption_energy_per_cell": 0.2561467200000038
+ },
+ "system_18875": {
+  "total_energy": -382.70384249,
+  "adsorption_energy_per_cell": -0.9302634900000157
+ },
+ "system_13448": {
+  "total_energy": -381.49274527,
+  "adsorption_energy_per_cell": 0.28083372999998346
+ },
+ "system_6463": {
+  "total_energy": -386.04553883,
+  "adsorption_energy_per_cell": -0.8904508299999918
+ },
+ "system_10724": {
+  "total_energy": -386.17061759,
+  "adsorption_energy_per_cell": -1.0155295899999999
+ },
+ "system_4826": {
+  "total_energy": -381.05803852,
+  "adsorption_energy_per_cell": 0.7155404799999587
+ },
+ "system_3932": {
+  "total_energy": -386.13227709,
+  "adsorption_energy_per_cell": -0.977189089999996
+ },
+ "system_2260": {
+  "total_energy": -382.75415245,
+  "adsorption_energy_per_cell": -0.9805734500000085
+ },
+ "system_24354": {
+  "total_energy": -376.47828698,
+  "adsorption_energy_per_cell": 1.9137830199999826
+ },
+ "system_11813": {
+  "total_energy": -381.64874543,
+  "adsorption_energy_per_cell": 0.12483356999996431
+ },
+ "system_14772": {
+  "total_energy": -382.76569582,
+  "adsorption_energy_per_cell": -0.9921168200000352
+ },
+ "system_13347": {
+  "total_energy": -382.34831736,
+  "adsorption_energy_per_cell": -0.5747383600000262
+ },
+ "system_25040": {
+  "total_energy": -379.24676507,
+  "adsorption_energy_per_cell": -0.8546950699999911
+ },
+ "system_4845": {
+  "total_energy": -386.19648398,
+  "adsorption_energy_per_cell": -1.041395979999976
+ },
+ "system_21914": {
+  "total_energy": -377.74828625,
+  "adsorption_energy_per_cell": 0.6437837500000114
+ },
+ "system_11679": {
+  "total_energy": -383.06674577,
+  "adsorption_energy_per_cell": -1.2931667700000276
+ },
+ "system_21294": {
+  "total_energy": -377.12390566,
+  "adsorption_energy_per_cell": 1.2681643399999984
+ },
+ "system_6255": {
+  "total_energy": -385.70264474,
+  "adsorption_energy_per_cell": -0.5475567399999761
+ },
+ "system_19203": {
+  "total_energy": -382.89728588,
+  "adsorption_energy_per_cell": -1.123706880000043
+ },
+ "system_9068": {
+  "total_energy": -386.39844331,
+  "adsorption_energy_per_cell": -1.2433553099999983
+ },
+ "system_23617": {
+  "total_energy": -377.44483319,
+  "adsorption_energy_per_cell": 0.9472368099999926
+ },
+ "system_1010": {
+  "total_energy": -382.27673945,
+  "adsorption_energy_per_cell": -0.5031604499999958
+ },
+ "system_957": {
+  "total_energy": -385.88306109,
+  "adsorption_energy_per_cell": -0.7279730900000061
+ },
+ "system_25090": {
+  "total_energy": -377.89664553,
+  "adsorption_energy_per_cell": 0.495424469999989
+ },
+ "system_25838": {
+  "total_energy": -378.27148742,
+  "adsorption_energy_per_cell": 0.12058257999996158
+ },
+ "system_14857": {
+  "total_energy": -382.37185472,
+  "adsorption_energy_per_cell": -0.5982757200000037
+ },
+ "system_25601": {
+  "total_energy": -378.94325412,
+  "adsorption_energy_per_cell": -0.5511841200000163
+ },
+ "system_26178": {
+  "total_energy": -378.32238535,
+  "adsorption_energy_per_cell": 0.06968464999999924
+ },
+ "system_18959": {
+  "total_energy": -383.13305073,
+  "adsorption_energy_per_cell": -1.3594717299999957
+ },
+ "system_10678": {
+  "total_energy": -382.80028212,
+  "adsorption_energy_per_cell": -1.026703120000036
+ },
+ "system_13938": {
+  "total_energy": -380.35444728,
+  "adsorption_energy_per_cell": 1.4191317199999958
+ },
+ "system_2411": {
+  "total_energy": -381.89703338,
+  "adsorption_energy_per_cell": -0.12345437999999831
+ },
+ "system_13109": {
+  "total_energy": -382.84830269,
+  "adsorption_energy_per_cell": -1.0747236900000416
+ },
+ "system_2561": {
+  "total_energy": -385.95917982,
+  "adsorption_energy_per_cell": -0.804091819999968
+ },
+ "system_15348": {
+  "total_energy": -381.13481519,
+  "adsorption_energy_per_cell": 0.6387638100000004
+ },
+ "system_6840": {
+  "total_energy": -381.7291294,
+  "adsorption_energy_per_cell": 0.044449600000007194
+ },
+ "system_24670": {
+  "total_energy": -379.06473512,
+  "adsorption_energy_per_cell": -0.6726651200000333
+ },
+ "system_23889": {
+  "total_energy": -377.74705623,
+  "adsorption_energy_per_cell": 0.6450137699999914
+ },
+ "system_18256": {
+  "total_energy": -382.14604422,
+  "adsorption_energy_per_cell": -0.3724652200000378
+ }
+}

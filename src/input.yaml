@@ -1,0 +1,343 @@
+# =============================================================================
+#  ML-SAPIE — reference configuration
+# =============================================================================
+#
+#  Run with:   python -m src.main src/input.yaml <stage>
+#  Stages:     build-db | process | train | generate | outputs | full_run | gui
+#
+#  The values below reproduce the bundled example: L-cystine adsorbed on Au(111).
+#  Every option the code understands is listed, with its default in brackets.
+#  Options marked [OPTIONAL] may be deleted entirely; the default then applies.
+#
+#  INDENTATION MATTERS. Unknown or misplaced keys are now rejected with an
+#  explicit error rather than being silently ignored, so if a block is indented
+#  wrongly the run stops and tells you which key it could not place. Keep
+#  `energy_validation` and `reactive_states` nested under `physics:`.
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# run_settings — process-level behaviour
+# -----------------------------------------------------------------------------
+run_settings:
+  n_processes: 6                  # [1]     Parallel worker processes for the 'process' stage.
+  enable_ml: true                 # [true]  Run model training in the 'train' stage.
+  enable_interactive_3d_viz: false # [false] Write interactive 3D HTML views of candidates (slow, large).
+  random_seed: 42                 # [42]    Global seed for reproducibility.
+
+
+# -----------------------------------------------------------------------------
+# io — where data is read from and written to
+# -----------------------------------------------------------------------------
+io:
+  base_directory: .               # ['.']   Root scanned recursively for VASP folders
+                                  #         (a folder qualifies if it holds OUTCAR *and* CONTCAR).
+  output_directory: outputs/      # ['outputs'] All results are written here.
+                                  #         NOTE: the 'outputs' stage currently always writes to
+                                  #         ./outputs/ml_analysis regardless of this value.
+
+
+# -----------------------------------------------------------------------------
+# physics — chemistry of the system and energy references
+# -----------------------------------------------------------------------------
+physics:
+  surface_atom_types:             # [[]]    Elements that make up the slab. Everything else is
+  - Au                            #         treated as adsorbate.
+  ad_atoms: None                  # ['None'] Single adatom element on the surface, or the literal
+                                  #         string None when there is none.
+
+  # [OPTIONAL] Per-element partial charges, used for the fallback dipole estimate
+  # when the OUTCAR carries no dipole (LDIPOL/IDIPOL absent).
+  atomic_charges: {}              # [{}]
+
+  energetic_references:
+    surface_gas_phase_energy: -226.957571   # [0.0] Total energy (eV) of the relaxed clean slab.
+                                            #       Overridden at runtime by ./slab_energy.txt if present.
+
+  # Gas-phase reference energy (eV) per adsorbate formula. A system whose fragment
+  # formula is missing here cannot get an adsorption energy and is skipped.
+  reference_gas_phase_energies:
+    C6H14N2O4S2: -157.12847826    # doubly protonated
+    C6H13N2O4S2: -153.74532736    # protonated
+    C6H12N2O4S2: -150.36217646    # neutral cystine (reference state)
+    C6H11N2O4S2: -146.97902556    # deprotonated
+    C6H10N2O4S2: -143.59587466    # doubly deprotonated
+
+  # Sanity filters applied while processing DFT output. A system outside these
+  # bounds is dropped with a warning rather than poisoning the training set.
+  energy_validation:
+    max_total_energy: 0.0         # [0.0]   Reject OUTCARs with total energy above this (eV).
+    max_adsorption_energy: 2.0    # [10.0]  Reject systems with E_ads above this (eV).
+    min_adsorption_energy: -15.0  # [-15.0] Reject systems with E_ads below this (eV).
+                                  #         Must be < max_adsorption_energy (validated).
+
+  # ---------------------------------------------------------------------------
+  # reactive_states — protonation / deprotonation handling
+  # ---------------------------------------------------------------------------
+  # Two distinct jobs:
+  #   * enabled: true            -> apply mu-based corrections to adsorption energies
+  #   * enumerate_protonation_states: true -> build protonated/deprotonated
+  #                                 variants during 'build-db'
+  reactive_states:
+    enabled: true                         # [false] Enable state-aware E_ads corrections.
+    enumerate_protonation_states: true    # [false] Generate variants during database generation.
+
+    protonation_site_elements: [N]        # [[]]    Elements that may GAIN a proton.
+    deprotonation_site_elements: [O, S]   # [[]]    Elements that may LOSE a bound proton.
+
+    max_protonations: 1                   # [0]     Max OPTIONAL protonations per template.
+    max_deprotonations: 1                 # [0]     Max OPTIONAL deprotonations per template.
+                                          #         NOTE: the variant pool is truncated at 32 per
+                                          #         template; at values >=2 the multi-site combos
+                                          #         are the ones dropped by that cap.
+
+    # Elements always deprotonated/protonated in EVERY variant, applied before the
+    # optional enumeration above. Use this to force a thiolate anchor.
+    # WARNING: the resulting variant is tagged '_fdeprot<El>' even when the molecule
+    # has no bound H on that element (cystine's S-S disulfide has none), so the label
+    # can claim a state that was never created.
+    force_deprotonation_elements: [S]     # [[]]
+    force_protonation_elements: []        # [[]]
+
+    # [OPTIONAL] Per-element ordering when there are more candidate sites than
+    # operations allowed. Lower number = tried first.
+    protonation_site_priority: {}         # [{}]  e.g. {N: 1}
+    deprotonation_site_priority: {}       # [{}]  e.g. {S: 1, O: 2}
+
+    proton_bond_length: 1.05              # [1.05] X-H distance (Å) used when adding a proton.
+
+    # Chemical potentials mu_i (eV) for the reservoirs used by the correction.
+    reservoir_chemical_potentials:
+      H: -3.3831509
+      e-: 0.0
+
+    # Per-formula stoichiometry nu_i. The correction applied is sum_i(nu_i * mu_i),
+    # so a deprotonated fragment (one H fewer) takes nu_H = +1.
+    state_stoichiometries:
+      C6H12N2O4S2: {H: 0.0}       # neutral reference
+      C6H11N2O4S2: {H: 1.0}       # deprotonated  -> add back one H
+      C6H13N2O4S2: {H: -1.0}      # protonated    -> remove one H
+      C6H14N2O4S2: {H: -2.0}
+      C6H10N2O4S2: {H: 2.0}
+    default_state_stoichiometry: {}       # [{}] Fallback for formulas absent above.
+
+
+# -----------------------------------------------------------------------------
+# analysis — descriptors computed per system
+# -----------------------------------------------------------------------------
+analysis:
+  fragmentation:
+    tolerance_bond_cutoff: 0.3    # [0.5] Added to the sum of covalent radii for bond detection.
+                                  #       Larger = more atoms judged bonded = fewer, bigger fragments.
+    replication: 6                # [6]   Periodic replication factor for inter-fragment distances.
+
+  pair_distribution_function:
+    r_max: 30.0                   # [30.0] Maximum radius (Å) for the PDF.
+    bin_size: 0.1                 # [0.1]  PDF histogram bin width (Å).
+
+  soap:                           # SOAP descriptor of the adsorbate environment.
+    r_cut: 6.0                    # [6.0] Cutoff radius (Å).
+    n_max: 8                      # [8]   Radial basis functions.
+    l_max: 6                      # [6]   Angular momentum channels.
+                                  #       Feature count grows steeply with n_max/l_max
+                                  #       and with the number of distinct elements.
+
+
+# -----------------------------------------------------------------------------
+# ml — model training, uncertainty, and candidate generation
+# -----------------------------------------------------------------------------
+ml:
+  # Available: rf (random forest), gb (gradient boosting), nn (MLP), gpr
+  # (Gaussian process), ngb (NGBoost), xgb (XGBoost), cb (CatBoost).
+  # xgb and cb are skipped automatically if the package is not installed.
+  # Use several models: the inter-model variance is what grows out-of-distribution
+  # and flags unreliable predictions. With a single model that variance is 0.
+  models:
+  - rf
+  - cb
+  - xgb
+  - ngb
+
+  test_size: 0.2                  # [0.2] Hold-out fraction.
+  random_state: 42                # [42]  Seed for splits and estimators.
+  cv_folds: 5                     # [5]   Cross-validation folds.
+  n_jobs: -1                      # [-1]  Parallel jobs for tree ensembles (-1 = all cores).
+
+  # Per-estimator size. Larger = slower but usually more stable.
+  rf_n_estimators: 400            # [100]
+  xgb_n_estimators: 500           # [100]
+  cb_n_estimators: 400            # [300]
+  nn_hidden_layers: [256, 128, 64] # [[256, 128, 64]] Only used when 'nn' is in models.
+
+  # --- Uncertainty calibration -------------------------------------------------
+  uncertainty_target_coverage: 0.90 # [0.90] Coverage the conformal multiplier aims for.
+  enable_ood_uncertainty: true      # [true] Inflate uncertainty far from the training manifold.
+  ood_pca_components: 40            # [40]
+  ood_k_neighbors: 5                # [5]
+
+  # --- Dimensionality reduction ------------------------------------------------
+  feature_reduction:
+    enable: false                 # [false] Turn feature reduction on.
+    method: selectkbest           # ['pca'] 'pca' or 'selectkbest'.
+    n_components: 1000            # [0.95]  pca: float <1 = variance kept, int = components.
+                                  #         selectkbest: int = number of features kept.
+
+  # --- Similarity-based classification ----------------------------------------
+  similarity:
+    metric: cosine                # ['cosine'] Any metric accepted by sklearn pairwise_distances.
+    chunk_size: 2000              # [2000]  Rows per chunk in the similarity matrix.
+    pool_percentage: 15.0         # [30.0]  % of systems forming each category's candidate pool.
+    selection_percentage_from_pool: 5.0  # [10.0] % drawn from that pool into the output file.
+
+  # --- Candidate generation ----------------------------------------------------
+  generate_structures: true       # [false] Build new candidate structures in the 'generate' stage.
+  n_candidates: 50                # [50]    Candidates proposed.
+  n_best_candidates: 20           # [15]    Candidates kept after ranking.
+  stability_threshold: -0.5       # [-0.5]  Keep candidates with predicted E_ads below this (eV).
+  max_systems_for_plot: 500       # [250]   Cap on systems drawn in heatmaps and similarity plots.
+
+  bayesian_optimization:
+    enable: true                  # [false] Use BO instead of random placement sampling.
+    n_calls: 50                   # [50]    Objective evaluations.
+    n_initial_points: 5           # [10]    Random points before the surrogate takes over.
+    # [OPTIONAL] predefined_surfaces: list of slab files to optimise on.
+    dimensions:                   # Search space for molecule placement.
+      x_min: 0.0                  # [0.0] Fractional cell coordinate.
+      x_max: 1.0                  # [1.0]
+      y_min: 0.0                  # [0.0]
+      y_max: 1.0                  # [1.0]
+      z_min: 1.5                  # [1.0] Height (Å) above the topmost surface atom, adsorbed.
+      z_max: 2.8                  # [3.0]
+      z_min_gas: 5.0              # [5.0] Height (Å) for gas-phase placement.
+      z_max_gas: 15.0             # [15.0]
+      angle_min: 0.0              # [0.0] Rotation about the surface normal (degrees).
+      angle_max: 360.0            # [360.0]
+
+  discovery:                      # Iterative exploit-then-explore loop (needs BO enabled).
+    enable: true                  # [false]
+    n_iterations: 5               # [5]   1 exploitation pass + (n-1) discovery passes.
+    novelty_weight: 0.7           # [0.5] Objective is minimise(E_ads - novelty_weight * uncertainty).
+                                  #       Higher = explores more uncertain regions.
+
+  # [OPTIONAL] Restrict which fragments are used as adsorbates during 'generate'
+  # and which of their atoms face the surface. Omit to use every fragment found
+  # in the training data.
+  # adsorbates:
+  # - anchor_molecule: [C6H12N2O4S2]
+  #   placement_policy: adsorbed  # 'adsorbed' | 'gas_phase' | 'any'
+  #   anchor_element: [S]
+
+
+# -----------------------------------------------------------------------------
+# structure — slab construction and pre-relaxation
+# -----------------------------------------------------------------------------
+structure:
+  # --- Slab geometry -----------------------------------------------------------
+  surface_miller_index: [1, 1, 1] # [[1,1,1]] Miller index of the surface.
+  surface_size: [4, 4]            # [[4,4]]   In-plane repetitions.
+  surface_layers: 4               # [4]       Atomic layers in the slab.
+  surface_layers_fixed: 2         # [2]       Bottom layers frozen (selective dynamics).
+  vacuum: 20.0                    # [20.0]    Vacuum thickness (Å).
+  crystal_structure: fcc          # ['fcc']   Bulk lattice: 'fcc', 'bcc', 'hcp', ...
+  always_reconstruct_surface: true # [false]  Rebuild the slab even when the input is already one.
+  # [OPTIONAL] lattice_parameter: 4.078   # [null] Å; estimated from the element when omitted.
+  # [OPTIONAL] initial_supercell_size: [4, 4]  # [null] Supercell already present in the input file.
+
+  # --- Termination enumeration (multi-element bulks) ---------------------------
+  enumerate_terminations: false   # [false] Enumerate distinct surface terminations.
+  # [OPTIONAL] max_slabs_to_generate: 10   # [null] Cap when many terminations are found.
+  primitive_slab_cell: true       # [true]  Use the primitive cell in SlabGenerator.
+  min_slab_thickness: 5.0         # [5.0]   Minimum slab thickness (Å).
+  min_vacuum_thickness_for_slab_gen: 10.0  # [10.0] Minimum vacuum for generated slabs (Å).
+  symmetrize_slabs_in_gen: true   # [true]  Prefer symmetric slabs; false yields more terminations.
+  surface_top_layer_threshold: 0.5 # [0.5]  Depth (Å) counted as the top layer.
+
+  # --- Adsorbate placement -----------------------------------------------------
+  n_molecules_min: 1              # [1]   Minimum molecules placed per system.
+  n_molecules_max: 3              # [1]   Maximum; must be >= n_molecules_min (validated).
+  min_mol_distance: 2.0           # [2.0] Minimum centre-of-mass separation (Å).
+  overlap_threshold: 0.8          # [1.0] Collision test, as a fraction of summed vdW radii.
+                                  #       Lower = permits closer contacts.
+
+  # --- Pre-relaxation (applies to the ML 'generate' stage only) ----------------
+  # NOTE: 'build-db' performs no relaxation or geometry validation; structures it
+  # writes go to DFT as placed.
+  apply_height_optimization: false # [true] LEVEL 1: scan Z to find the best height.
+  height_optimization_z_range: 0.5 # [0.5]  Z window (± Å) scanned.
+  height_optimization_n_samples: 5 # [5]    Samples in that window.
+
+  apply_geometry_relaxation: false # [true] LEVEL 2: BFGS relaxation.
+  geometry_relax_fmax: 0.1         # [0.1]  Force convergence (eV/Å).
+  geometry_relax_max_steps: 50     # [50]   Iteration cap.
+
+  apply_interaction_scoring: true  # [true] LEVEL 3: score inter-molecular interactions
+                                   #        for multi-adsorbate systems.
+
+  # Backend used for LEVEL 1/2. 'mace' (MACE-MP universal MLIP) reproduces the
+  # Au-S thiolate bond; 'uff' is fast but wrong for Au-S; 'none' skips relaxation.
+  relax_calculator: mace          # ['uff'] 'mace' | 'uff' | 'none'
+  mace_model: small               # ['small'] 'small' | 'medium' | 'large' | /path/to/model
+                                  #         Use a local path on offline compute nodes.
+  mace_device: cpu                # ['cpu'] 'cpu' or 'cuda'.
+  mace_dispersion: true           # [true]  Add D3 dispersion (needs torch-dftd).
+  use_uff_calculator: false       # [true]  Legacy flag, consulted only when
+                                  #         relax_calculator is unset.
+
+  freeze_anchor_z: false          # [false] Fully freeze anchor-atom Z during relaxation.
+  clamp_anchor_z: false           # [false] Allow anchor Z to move but keep it within
+                                  #         [z_min, z_max]. Preferred over freeze_anchor_z.
+
+
+# -----------------------------------------------------------------------------
+# database_generator — the 'build-db' stage
+# -----------------------------------------------------------------------------
+# [OPTIONAL] Delete this whole block if you only analyse existing DFT output.
+database_generator:
+  enable: true                    # [false] Required for 'build-db' to do anything.
+
+  surface_file: examples/structures/Au_bulk.cif   # [null]  Bulk or slab file (CIF / POSCAR / CONTCAR).
+  surface_type: bulk              # ['auto'] 'auto' | 'slab' | 'bulk'. With 'bulk' a slab is
+                                  #         built using the structure: settings above.
+
+  adsorbates:
+  - file: examples/structures/cysteine.xyz   # Path to the adsorbate structure.
+    placement_policy: adsorbed    # ['adsorbed'] 'adsorbed' | 'gas_phase' | 'any'
+
+  n_systems_to_generate: 20       # [100]  Systems written per surface termination.
+  output_database_directory: outputs/generated_database_cystine  # [null] Destination.
+
+  # [OPTIONAL] Which atoms face the surface, per fragment formula. Without a rule
+  # the anchor is chosen automatically.
+  anchor_rules:
+  - anchor_molecule: [C6H12N2O4S2]   # neutral
+    anchor_element: [S]
+  - anchor_molecule: [C6H11N2O4S2]   # deprotonated
+    anchor_element: [S, O]
+  - anchor_molecule: [C6H13N2O4S2]   # protonated
+    anchor_element: [S]
+  - anchor_molecule: [C6H14N2O4S2]
+    anchor_element: [S]
+  - anchor_molecule: [C6H10N2O4S2]
+    anchor_element: [S, O]
+
+  # Tolerance (Å) added to the summed covalent radii when seating the anchor atom:
+  # height = r_cov(surface) + r_cov(anchor) + tolerance. Negative pulls the molecule
+  # closer. Affects placement only, never bond detection.
+  anchor_bond_tolerance: -0.1     # [null -> falls back to analysis.fragmentation.tolerance_bond_cutoff]
+
+  dimensions:                     # [null] Placement search space for this stage.
+    x_min: 0.0
+    x_max: 1.0
+    y_min: 0.0
+    y_max: 1.0
+    z_min: 1.0                    # Height (Å) above the topmost surface atom.
+    z_max: 2.5
+    z_min_gas: 5.0
+    z_max_gas: 15.0
+    angle_min: 0.0
+    angle_max: 360.0
+
+  # [OPTIONAL] Override the structure: slab settings for this stage only.
+  # surface_miller_index: [1, 1, 1]
+  # surface_size: [5, 5]
+  # surface_layers: 4

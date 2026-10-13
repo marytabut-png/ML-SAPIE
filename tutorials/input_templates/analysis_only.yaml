@@ -1,0 +1,65 @@
+# =============================================================================
+# ML-SAPIE template: ANALYSIS ONLY
+# Train models and analyze an existing folder of DFT calculations.
+# No structure generation. Run with: process -> train -> outputs
+#
+# REQUIRES YOUR OWN DFT RESULTS: io.base_directory must contain folders that
+# each hold an OUTCAR + CONTCAR. See tutorials/TUTORIALS.md Lessons 4-5.
+# =============================================================================
+
+run_settings:
+  n_processes: 6          # parallel workers for the 'process' stage
+  random_seed: 42
+  enable_ml: true
+  enable_interactive_3d_viz: false
+
+io:
+  base_directory: dft_results/   # <-- EDIT: folder of subdirs with OUTCAR + CONTCAR
+  output_directory: outputs/
+
+physics:
+  surface_atom_types: [Au]       # <-- EDIT: your surface element(s)
+  ad_atoms: None
+  energetic_references:
+    surface_gas_phase_energy: -227.00484   # <-- EDIT: clean relaxed slab energy (eV)
+  reference_gas_phase_energies:
+    C3H7NO2S: -79.075124         # <-- EDIT: isolated adsorbate energy (eV), per formula
+  energy_validation:
+    max_total_energy: 0.0
+    max_adsorption_energy: 2.0
+    min_adsorption_energy: -15.0
+
+analysis:
+  fragmentation:
+    tolerance_bond_cutoff: 0.3
+    replication: 6
+  pair_distribution_function:
+    r_max: 30.0
+    bin_size: 0.1
+  soap:
+    r_cut: 6.0
+    n_max: 8
+    l_max: 6
+
+ml:
+  models: [rf, cb, xgb, ngb]     # ensemble => OOD-aware variance
+  test_size: 0.2
+  cv_folds: 5
+  uncertainty_target_coverage: 0.90
+  enable_ood_uncertainty: true
+  ood_pca_components: 40
+  ood_k_neighbors: 5
+  rf_n_estimators: 400
+  xgb_n_estimators: 500
+  cb_n_estimators: 400
+  stability_threshold: -0.5
+  feature_reduction:
+    enable: false
+    method: selectkbest
+    n_components: 1000
+  similarity:
+    metric: cosine
+    pool_percentage: 15.0
+    selection_percentage_from_pool: 5.0
+  max_systems_for_plot: 500
+  generate_structures: false     # analysis only

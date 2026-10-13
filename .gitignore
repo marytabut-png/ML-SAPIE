@@ -1,0 +1,39 @@
+# --- macOS ---
+.DS_Store
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# --- ML-SAPIE outputs & runtime artifacts ---
+outputs/
+*.pkl
+ml-sapie-output.log
+pipeline_status.txt
+slab_energy.txt
+db_path.txt
+*_pk.txt
+workflow_pk.txt
+dft_workflow_pk.txt
+dft_results/
+# timestamped config copies written on each run
+input_used_*.yaml
+# temporary configs created by run_pipeline.py
+src/input_modified*.yaml
+
+# --- user-local run configs (keep templates in tutorials/) ---
+/my_run.yaml
+/my_build.yaml
+/my_gen.yaml
+
+# --- editor / OS cruft ---
+*.swp
+.idea/
+.vscode/

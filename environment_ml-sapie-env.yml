@@ -1,0 +1,42 @@
+# # |  module load anaconda-py3
+# # |  conda env create -f environment_pbs_cluster.yml -p $HOME/conda-envs/ml-sapie-env
+# # |  conda activate $HOME/conda-envs/ml-sapie-env
+# # ------------------------------------------------------------------------------
+
+name: ml-sapie-env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - numpy=1.26.4            # do not let anything upgrade to 2.x
+  - scipy                   # from conda-forge (consistent C++ runtime w/ libstdcxx-ng)
+  - pandas
+  - scikit-learn=1.7.2
+  - matplotlib
+  - numba
+  - pyyaml
+  - pydantic               # 2.x; config.py's `validator` works under v2
+  - click
+  - tabulate
+  - xgboost                # CPU build from conda-forge
+  - catboost
+  - matscipy               # conda-forge wheel (pip build fails)
+  - dscribe                # SOAP descriptors (compiled; conda-forge avoids build)
+  - spglib                 # required by generation_ml.py (via pymatgen)
+  - pymatgen               # generation_ml.py imports pymatgen.io.ase — HARD dependency
+  - h5py                   # mace-torch dep
+  - libstdcxx-ng>=12       # GLIBCXX_3.4.30 for scipy/mace compiled extensions
+  - psutil
+  - seaborn
+  - pip
+  - pip:
+    - --extra-index-url https://download.pytorch.org/whl/cpu
+    - torch
+    - mapie 
+    - mace-torch           # pulls e3nn, torch-ema, torchmetrics, opt-einsum-fx
+    - ngboost
+    - scikit-optimize      # Bayesian optimization (skopt) used by the generator
+    - shap                 # SHAP importances (tools/shap_importance.py)
+    - ase==3.28.0          # match the version mace-torch expects
+    - numpy==1.26.4        # RE-PIN after mace/torch, so they can't bump numpy to 2.x
+    - torch-dftd          # (D3 dispersion for MACE; set mace_dispersion:true to use it).

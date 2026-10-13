@@ -1,0 +1,71 @@
+# =============================================================================
+# ML-SAPIE template: DATABASE BUILD
+# Generate a diverse set of candidate structures for DFT, BEFORE you have any
+# results. Run with: build-db
+# =============================================================================
+
+run_settings:
+  n_processes: 6
+  random_seed: 42
+  enable_ml: true
+  enable_interactive_3d_viz: false
+
+io:
+  base_directory: .              # not used by build-db, but must exist
+  output_directory: outputs/
+
+physics:
+  surface_atom_types: [Au]       # <-- EDIT
+  ad_atoms: None
+  energetic_references:
+    surface_gas_phase_energy: -227.00484   # <-- EDIT (or provide slab_energy.txt)
+  reference_gas_phase_energies:
+    C3H7NO2S: -79.075124         # <-- EDIT
+
+analysis:
+  soap:
+    r_cut: 6.0
+    n_max: 8
+    l_max: 6
+
+structure:
+  # Slab cut from the bulk gold (used because surface_type is 'bulk' above):
+  surface_miller_index: [1, 1, 1]   # Au(111) — the close-packed gold surface
+  surface_size: [4, 4]              # in-plane supercell repetitions
+  surface_layers: 4                 # atomic layers in the slab
+  vacuum: 20.0                      # vacuum gap above the slab (A)
+
+  n_molecules_min: 2             # range of adsorbates per generated system
+  n_molecules_max: 2
+  min_mol_distance: 2.0
+  overlap_threshold: 0.8
+  relax_calculator: mace         # pre-relax generated structures
+  mace_model: small
+  clamp_anchor_z: true
+  freeze_anchor_z: false
+
+database_generator:
+  enable: true                   # required for build-db
+  # Points at the bundled example structures, so this runs as-is.
+  # Swap in your own files (see examples/structures/README.md) for other systems.
+  surface_file: examples/structures/Au_bulk.cif   # fcc gold bulk
+  surface_type: bulk             # 'auto' | 'slab' | 'bulk' — 'bulk' makes ML-SAPIE cut a slab
+  adsorbates:
+    - file: examples/structures/cysteine.xyz      # L-cysteine molecule
+      placement_policy: adsorbed
+  anchor_rules:
+    - anchor_molecule: [C3H7NO2S]   # cysteine anchors to the surface through S
+      anchor_element: [S]
+  n_systems_to_generate: 20      # <-- EDIT: how many structures to generate
+  output_database_directory: outputs/generated_database
+  dimensions:
+    x_min: 0.0
+    x_max: 1.0
+    y_min: 0.0
+    y_max: 1.0
+    z_min: 1.0
+    z_max: 2.5
+    z_min_gas: 5.0
+    z_max_gas: 15.0
+    angle_min: 0.0
+    angle_max: 360.0
